@@ -70,5 +70,9 @@
   "dependencies": {
     "toolpick": "^0.4.0",
     "use-stick-to-bottom": "^1.1.3"
+  },
+  "overrides": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
   }
 }
