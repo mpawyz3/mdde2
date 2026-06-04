@@ -15,7 +15,7 @@ export const signInWithPasswordAction = actionClient
     z.object({
       email: z.string().email(),
       password: z.string().min(1, "Password is required"),
-      redirectTo: z.string(),
+      redirectTo: z.string().url(),
     }),
   )
   .action(async ({ parsedInput: { email, password, redirectTo } }) => {
@@ -36,7 +36,7 @@ export const signInWithPasswordAction = actionClient
 
     if (isBlockedNewUser(data.user.created_at)) {
       await supabase.auth.signOut();
-      redirect(`${getUrl()}/login?waitlist=1`);
+      redirect(`${redirectTo.split("/")[0]}//${redirectTo.split("//")[1]}/login?waitlist=1`);
     }
 
     const cookieStore = await cookies();

@@ -51,10 +51,14 @@ export function PasswordSignIn({ className }: Props) {
   }: z.infer<typeof formSchema>) {
     setLoading(true);
 
+    const returnTo = searchParams.get("return_to") || "";
+    const baseUrl = window.location.origin;
+    const redirectPath = returnTo.startsWith("/") ? returnTo : `/${returnTo}`;
+
     signInWithPassword.execute({
       email,
       password,
-      redirectTo: `${window.location.origin}/${searchParams.get("return_to") || ""}`,
+      redirectTo: `${baseUrl}${redirectPath}`,
     });
   }
 
