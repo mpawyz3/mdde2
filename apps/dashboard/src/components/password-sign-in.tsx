@@ -52,8 +52,7 @@ export function PasswordSignIn({ className }: Props) {
     setLoading(true);
 
     const returnTo = searchParams.get("return_to") || "/";
-    const redirectPath = returnTo === "/" ? "/dashboard" : (returnTo.startsWith("/") ? returnTo : `/${returnTo}`);
-    const redirectUrl = new URL(redirectPath, window.location.origin).toString();
+    const redirectUrl = new URL(returnTo.startsWith("/") ? returnTo : `/${returnTo}`, window.location.origin).toString();
 
     signInWithPassword.execute({
       email,
