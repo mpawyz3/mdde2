@@ -36,7 +36,8 @@ export const signInWithPasswordAction = actionClient
 
     if (isBlockedNewUser(data.user.created_at)) {
       await supabase.auth.signOut();
-      redirect(`${redirectTo.split("/")[0]}//${redirectTo.split("//")[1]}/login?waitlist=1`);
+      const baseUrl = getUrl();
+      redirect(`${baseUrl}/login?waitlist=1`);
     }
 
     const cookieStore = await cookies();

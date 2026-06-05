@@ -52,13 +52,13 @@ export function PasswordSignIn({ className }: Props) {
     setLoading(true);
 
     const returnTo = searchParams.get("return_to") || "";
-    const baseUrl = window.location.origin;
     const redirectPath = returnTo.startsWith("/") ? returnTo : `/${returnTo}`;
+    const redirectUrl = new URL(redirectPath, window.location.origin).toString();
 
     signInWithPassword.execute({
       email,
       password,
-      redirectTo: `${baseUrl}${redirectPath}`,
+      redirectTo: redirectUrl,
     });
   }
 
