@@ -66,10 +66,13 @@ export function OTPSignIn({ className }: Props) {
 
     setIsVerifying(true);
 
+    const returnTo = searchParams.get("return_to") || "/";
+    const redirectPath = returnTo === "/" ? "/dashboard" : returnTo;
+
     verifyOtp.execute({
       token,
       email,
-      redirectTo: `${window.location.origin}/${searchParams.get("return_to") || ""}`,
+      redirectTo: `${window.location.origin}${redirectPath.startsWith("/") ? redirectPath : `/${redirectPath}`}`,
     });
   }
 

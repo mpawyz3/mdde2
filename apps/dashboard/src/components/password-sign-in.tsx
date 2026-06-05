@@ -51,8 +51,8 @@ export function PasswordSignIn({ className }: Props) {
   }: z.infer<typeof formSchema>) {
     setLoading(true);
 
-    const returnTo = searchParams.get("return_to") || "";
-    const redirectPath = returnTo.startsWith("/") ? returnTo : `/${returnTo}`;
+    const returnTo = searchParams.get("return_to") || "/";
+    const redirectPath = returnTo === "/" ? "/dashboard" : (returnTo.startsWith("/") ? returnTo : `/${returnTo}`);
     const redirectUrl = new URL(redirectPath, window.location.origin).toString();
 
     signInWithPassword.execute({
