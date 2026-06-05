@@ -34,12 +34,10 @@ export const signInWithPasswordAction = actionClient
       throw new Error("Failed to establish session after sign-in");
     }
 
-    // TODO: Remove this temporary bypass once testing is complete
-    // if (isBlockedNewUser(data.user.created_at)) {
-    //   await supabase.auth.signOut();
-    //   const baseUrl = getUrl();
-    //   redirect(`${baseUrl}/login?waitlist=1`);
-    // }
+    if (isBlockedNewUser(data.user.created_at)) {
+      await supabase.auth.signOut();
+      redirect(`${getUrl()}/login?waitlist=1`);
+    }
 
     const cookieStore = await cookies();
 
