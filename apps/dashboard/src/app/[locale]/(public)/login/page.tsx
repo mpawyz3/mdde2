@@ -8,6 +8,7 @@ import { LoginAccordion } from "@/components/login-accordion";
 import { LoginVideoBackground } from "@/components/login-video-background";
 import { OAuthSignIn } from "@/components/oauth-sign-in";
 import { OTPSignIn } from "@/components/otp-sign-in";
+import { PasswordSignIn } from "@/components/password-sign-in";
 import { SunsetBanner } from "@/components/sunset-banner";
 import { Cookies } from "@/utils/constants";
 import { isBlockedNewUser } from "@/utils/new-user-gate";
@@ -68,6 +69,7 @@ export default async function Page({ searchParams }: Props) {
           <OAuthSignIn provider="azure" />
           <OAuthSignIn provider="github" />
           <OTPSignIn className="border-t-[1px] border-border pt-8" />
+          <PasswordSignIn className="border-t-[1px] border-border pt-8" />
         </>
       );
       break;
@@ -80,6 +82,7 @@ export default async function Page({ searchParams }: Props) {
           <OAuthSignIn provider="apple" />
           <OAuthSignIn provider="azure" />
           <OTPSignIn className="border-t-[1px] border-border pt-8" />
+          <PasswordSignIn className="border-t-[1px] border-border pt-8" />
         </>
       );
       break;
@@ -92,6 +95,7 @@ export default async function Page({ searchParams }: Props) {
           <OAuthSignIn provider="azure" />
           <OAuthSignIn provider="github" />
           <OTPSignIn className="border-t-[1px] border-border pt-8" />
+          <PasswordSignIn className="border-t-[1px] border-border pt-8" />
         </>
       );
       break;
@@ -104,6 +108,7 @@ export default async function Page({ searchParams }: Props) {
           <OAuthSignIn provider="apple" />
           <OAuthSignIn provider="github" />
           <OTPSignIn className="border-t-[1px] border-border pt-8" />
+          <PasswordSignIn className="border-t-[1px] border-border pt-8" />
         </>
       );
       break;
@@ -116,6 +121,7 @@ export default async function Page({ searchParams }: Props) {
           <OAuthSignIn provider="apple" />
           <OAuthSignIn provider="azure" />
           <OAuthSignIn provider="github" />
+          <PasswordSignIn className="border-t-[1px] border-border pt-8" />
         </>
       );
       break;
@@ -127,6 +133,7 @@ export default async function Page({ searchParams }: Props) {
             <OAuthSignIn provider="azure" />
             <OAuthSignIn provider="github" />
             <OTPSignIn className="border-t-[1px] border-border pt-8" />
+            <PasswordSignIn className="border-t-[1px] border-border pt-8" />
           </>
         );
       } else {
@@ -135,6 +142,7 @@ export default async function Page({ searchParams }: Props) {
             <OAuthSignIn provider="apple" />
             <OAuthSignIn provider="github" />
             <OTPSignIn className="border-t-[1px] border-border pt-8" />
+            <PasswordSignIn className="border-t-[1px] border-border pt-8" />
           </>
         );
       }
